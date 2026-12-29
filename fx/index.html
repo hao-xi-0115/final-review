@@ -1331,10 +1331,10 @@ g₁ 选 (020) 也行，后面跟着变。只要同时满足三条就是对的�
 第 42 页：R₁ = 16.7，R₂ = R₃ = 27.5 mm，夹角 107.5° → 和真题是同一套指数，只是 Lλ 换成 3.0。晶带轴 [0~{3}1]。
 这三题都在上面的分步练习里，可以切换。
 ::/
-`,next:'大题拿下了。剩下几种特殊花样，看一眼知道名字就行。'},
+`,next:'大题拿下了。剩下几种特殊花样，看一眼知道名字就行，菊池线多留意一下。'},
 
 {id:'7-6',st:7,lv:'C',min:10,t:'其他衍射花样（了解）',en:'Rings, twins, Kikuchi lines, CBED',
- q:'衍射照片上不只是规则斑点，还可能看到什么？',now:'旧卷照片里没有出现。时间不够可以跳过。课件"未知相标定"一页手写了"了解 不考"。',prev:'前几节都是单晶斑点。这里把课件其余图样过一遍，防止看到不认识。',can:[],pp:[['TEM-2',[50,51,52,53,58,61,63,64,67,68,72,75,76,78]]],
+ q:'衍射照片上不只是规则斑点，还可能看到什么？',now:'旧卷照片里没有出现。时间不够可以跳过，但**菊池线能精确定取向**这一句要记住，8-3 节会用到。课件"未知相标定"一页手写了"了解 不考"。',prev:'前几节都是单晶斑点。这里把课件其余图样过一遍，防止看到不认识。',can:[],pp:[['TEM-2',[50,51,52,53,58,61,63,64,67,68,72,75,76,78]]],
  body:`# 认名字就够
 | 花样 | 英文 | 特征 | 说明 |
 | 多晶环 | polycrystalline rings | 同心圆 | 量半径，用 d = Lλ/R 对卡片 |
@@ -1370,7 +1370,7 @@ R² ∝ N = h²+k²+l²。面心立方依次 3 : 4 : 8 : 11 : 12；体心立方�
 - 看到一条峰对上，写"可能含有"；所有峰都对上，写"主要物相为"。
 - 单根线的 TEM 结果，不能代表整包样品。
 - 峰高不能直接当含量，要考虑取向、散射能力和峰重叠。
-`,next:'最后一节：怎样把会的东西写成得分的答案。'},
+`,next:'下一节：怎样把会的东西写成得分的答案。'},
 
 {id:'8-2',st:8,lv:'S',min:20,t:'答题模板和考前检查',en:'How to write answers that score',
  q:'知识都会了，怎样写才不丢分？',now:'旧卷上扣的分，一大半不是不会，而是少写一层、写反方向、单位没换。',prev:'把前面每节的"易错"收在一起。',can:['e1','e2','e3','e4','e5','e12'],pp:[],
@@ -1402,7 +1402,113 @@ R² ∝ N = h²+k²+l²。面心立方依次 3 : 4 : 8 : 11 : 12；体心立方�
 - 英文题就用英文答，软件名首字母大写。
 # 考前最后一遍
 先把"真题"里课堂重讲的 13 道合上答案说一遍，再到"错题"清一遍，最后做一次模拟考试。
-`,next:'去"真题"和"模拟考试"检验一下吧。'},
+`,next:'老师新透露的两件事放在后面两节：仪器对比，和英文题。'},
+
+{id:'8-3',st:8,lv:'S',min:25,t:'仪器异同点对比和晶体取向分析',en:'Comparing SEM, TEM and XRD; crystal orientation',
+ q:'同一个问题，SEM、TEM、XRD 各能回答到什么程度？怎样搭配？',now:'2026 年 12 月底老师开小会说：题目重原理、重串联，典型考法是"表征技术的选择"和"仪器异同点对比"，举的例子就是"TEM、SEM 与 XRD 在晶体取向分析中的优劣势及互补性"。',prev:'每台仪器的原理前面都学过。这一节不讲新东西，只把它们横着比。',can:['e27','e28','e29'],pp:[['绪论',[38,39,56,62]],['X射线3',[32,39]],['TEM-1',[18,69,70]],['TEM-2',[67,72,73]]],
+ body:`# 怎么比：永远用这六个角度
+**照什么 → 收什么 → 样品怎么做 → 得到什么 → 看多大范围 → 有什么做不到。**
+任何"异同点""优劣势"的题，按这六条往下写，就不会漏。
+# 三台仪器总表
+| | SEM | TEM | XRD |
+| 入射束 | 电子，约 1~30 kV | 电子，约 80~300 kV | X 射线，常用 Cu Kα，0.154 nm |
+| 主要信号 | 二次电子、背散射电子、特征 X 射线 | 透射电子、衍射电子 | 弹性散射后干涉加强的 X 射线 |
+| 怎么得到图 | 细电子束**逐点扫描** | 透镜把整个区域**一次放大成像** | 不成像，得到强度随 2θ 的曲线 |
+| 样品 | 块体即可，要导电 | 很薄，约 100 nm 以下 | 粉末、薄膜、块体都行，最省事 |
+| 得到什么 | 表面形貌、成分分布 | 内部形貌、原子排列、微区结构 | 物相、晶格参数、择优取向 |
+| 分辨率 | 约 1 nm 到几 nm | 约 0.1~0.2 nm | 不谈空间分辨率，测的是平均值 |
+| 范围 | 几 μm 到几 mm | 几十 nm 到几 μm | 几 mm 的一大片，成千上万个晶粒 |
+| 短板 | 普通照片不给晶体结构 | 视野小，代表性差，制样难 | 不知道信号来自哪个晶粒 |
+# SEM 和 TEM：哪里一样，哪里不一样
+- **相同**：都用电子枪发射电子，都用电磁透镜，都要高真空，都能装 EDS 测元素。分辨率都远好于光学显微镜，原因都是电子波长短。
+- **信号不同**：SEM 收从表面**出来**的电子，TEM 收**穿过**样品的电子。所以 SEM 看表面，TEM 看内部。
+- **透镜的用处不同**：SEM 的透镜把电子束**缩小**成一个细点，TEM 的物镜、中间镜、投影镜把像**放大**。
+- **样品不同**：TEM 的电子要穿过去，所以必须薄。SEM 不用。
+- **景深**：SEM 的景深大，照片有立体感。TEM 得到的是投影，前后叠在一起。
+# XRD 和电子衍射（SAED）：哪里一样，哪里不一样
+- **相同**：都是相干弹性散射，都服从布拉格方程 2d sinθ = λ，系统消光规律也一样。
+- **波长不同**：Cu Kα 是 0.154 nm，200 kV 电子是 0.0025 nm。电子衍射角很小，反射球几乎是平面，一次能照到一整片斑点。
+- **范围不同**：XRD 是大量晶粒的平均，SAED 只看光阑套住的那一小块。
+- **精度不同**：XRD 测面间距更准，SAED 误差常有百分之一二，所以查卡片定物相一般先靠 XRD。
+- **能不能同时看形貌**：TEM 可以，X 射线很难用透镜聚焦成像。
+# 老师的例子：晶体取向怎么分析
+**取向**就是晶粒的某个晶向（比如 c 轴）指着哪个方向。
+| | 靠什么看取向 | 优势 | 劣势 |
+| XRD | 哪一族峰特别强，例如 ZnO 的 (002) 独高 | 制样简单，不破坏样品，照的面积大，**统计性好** | 只有平均结果，**不知道在哪个晶粒**；普通扫描只看得到平行于表面的晶面 |
+| SEM | 普通照片只能看外形（棒是不是都竖着）；加装 EBSD 后能逐点测取向 | 能把**取向和位置对应**起来，视野从 μm 到 mm | 普通照片**不能给出晶面指数**；EBSD 要把表面抛得很平，只测表层几十 nm |
+| TEM | SAED 标定得到晶带轴；菊池线精确定取向；高分辨像直接看晶面 | **空间分辨率最高**，取向、形貌、缺陷同时看 | 视野太小，**代表性差**；制样难，标定费事 |
+> EBSD（电子背散射衍射）不在我们的课件里，是 SEM 分析取向的标准附件。答题时写上能加分，但主干要用课件里的内容：XRD 看择优取向，SAED 标定晶带轴，菊池线对取向很敏感（TEM-2 第 72 页）。
+# 互补：三步走
+1) XRD 先看整体：有没有择优取向，哪个晶面平行于表面｜回答"普遍不普遍"
+2) SEM 再看分布：晶粒什么样子，朝向是不是一致｜回答"在哪里"
+3) TEM 最后看单根或界面：标定晶带轴，确定生长方向，看有没有缺陷｜回答"到底是哪个方向、为什么"
+**例**：ZnO 纳米棒阵列。XRD 只有 (002) 很强，说明整片都是 c 轴垂直基片；SEM 看到棒都竖着；TEM 取一根做 SAED，标定出棒的长轴就是 [001]。三个结果合起来，才能说"沿 c 轴择优生长"。
+# 一句话收尾，几乎每题都能用
+**XRD 有统计没有位置，TEM 有精度没有统计，SEM 在中间把两者连起来。**
+! 只写"TEM 最好"会丢分。题目问优劣和互补，每台仪器都要写一条好处和一条短处。
+`,next:'卷子里有十几分英文题。最后一节专门练英文。'},
+
+{id:'8-4',st:8,lv:'S',min:30,t:'英文题专练：术语加 10 道短答',en:'English questions: terms and short answers',
+ q:'英文题怎样不丢分？',now:'老师小会明确说：试卷里有十几分英文题，专业术语中英互译必须过关。',prev:'前面每节的英文名已经见过。这里练的是把它们写成句子。',can:['e6','e8'],pp:[],
+ body:`# 先过术语
+去"训练 → 英文术语"，先"看英文选中文"，全对了再"看中文默写英文"。S 级的先背。
+# 写英文短答的三条规则
+- **一句话只说一件事**，用 because、so、while 连接，不写长句。
+- 术语拼对比语法重要。拿不准的单词换个说法，不要空着。
+- 题目问几点就写几点，用 (1)(2)(3) 标出来。
+# 能反复套用的句子
+| 想说 | 英文 |
+| A 对 B 敏感 | A is sensitive to B |
+| 取决于 | depends on / is determined by |
+| 与……成正比、反比 | is proportional to / is inversely proportional to |
+| 向低角度移动 | shift to lower angles |
+| 由……引起 | is caused by |
+| 提供……信息 | provides information about |
+| 而（表示对比） | while / whereas |
+| A 与 B 互补 | A and B are complementary |
+# 10 道短答，先自己写再打开
+:: 1. What signals are generated when an electron beam hits a sample? List four of them from shallow to deep.
+**Auger electrons, secondary electrons, backscattered electrons, and characteristic X-rays.**
+由浅到深写四种信号。第四个是 X-rays，不是 electrons。
+::/
+:: 2. Why does an electron microscope have a better resolution than an optical microscope?
+**The resolution limit is proportional to the wavelength. The wavelength of high-energy electrons (about 0.0025 nm at 200 kV) is much shorter than that of visible light (400–700 nm), so electron microscopes have a much better resolution. In practice, it is limited by lens aberrations.**
+分辨极限和波长成正比，电子波长短得多。实际受像差限制。
+::/
+:: 3. State Bragg's law and explain each symbol.
+**2d sinθ = nλ. d is the interplanar spacing, θ is the angle between the incident beam and the crystal planes, n is the order of diffraction, and λ is the wavelength of the X-rays.**
+θ 是入射线和**晶面**的夹角，不是和法线的夹角。
+::/
+:: 4. What is Bremsstrahlung? Why is it continuous?
+**Bremsstrahlung means "braking radiation". When high-speed electrons are decelerated by the nuclei of the target atoms, they lose energy as X-rays. Each electron loses a different amount of energy, so the spectrum is continuous.**
+电子被减速，每次损失的能量不同，所以连续。
+::/
+:: 5. What does it mean if the (002) peak of a ZnO film is much stronger than the others?
+**The film has a preferred orientation (texture). Most grains grow with their (002) planes parallel to the substrate, so the c-axis is perpendicular to the substrate.**
+择优取向，c 轴垂直于基片。
+::/
+:: 6. What happens to the XRD peaks when the lattice expands? Why?
+**The peaks shift to lower angles. According to 2d sinθ = λ, when d increases and λ is constant, θ must decrease.**
+d 变大，峰左移。
+::/
+:: 7. What data do you need to build a crystal model?
+**(1) Space group; (2) unit cell parameters: a, b, c, α, β, γ; (3) atomic species; (4) fractional atomic coordinates.**
+四样缺一不可，最容易漏原子坐标。
+::/
+:: 8. Compare SEM and TEM.
+**Both use an electron beam, electromagnetic lenses and high vacuum. SEM scans the surface of a bulk sample and collects secondary and backscattered electrons, so it shows the surface morphology. TEM collects electrons transmitted through a thin sample (usually less than 100 nm), so it shows the internal structure and can also give diffraction patterns. TEM has a higher resolution, while SEM has a larger depth of field and simpler sample preparation.**
+先写相同，再写不同。
+::/
+:: 9. Compare XRD and electron diffraction (SAED) in TEM.
+**Both are based on elastic scattering and obey Bragg's law. XRD gives average information from a large volume and measures d-spacings accurately. SAED gives information from a very small selected area, and the image of the same area can be observed. They are complementary.**
+XRD 平均、准确；SAED 微区，能和形貌对应。
+::/
+:: 10. What are the differences between a bright-field image and a dark-field image?
+**In a bright-field image, only the transmitted beam passes through the objective aperture, so strongly diffracting regions look dark. In a dark-field image, only one diffracted beam is used, so the regions that produce this beam look bright.**
+明场用透射束，暗场用衍射束，由物镜光阑选择。
+::/
+! 英文题写中文，通常不给分。只会术语也要把术语写上，不要空着。
+`,next:'课程全部结束。去"真题"和"模拟考试"检验一下吧。'},
 );
 
 </script>
@@ -1618,6 +1724,30 @@ window.EX = [
  pts:['峰向低角度移动','布拉格方程推出 d 增大','热膨胀','不同峰移动不同，各向异性'],
  lose:['只写"原子振动加剧"','漏了各向异性','写成相变。没有新峰出现'],
  var:[['冷却到 −100 ℃，峰往哪移？','向高角度移动，d 减小。'],['如果某温度后突然多出新峰，说明什么？','很可能发生了相变或氧化，生成了新物相，要对卡片确认。']]},
+
+{id:'e27',kind:'ana',nw:1,lv:'S',pt:'自拟，约 8 分',t:'TEM、SEM 与 XRD 分析晶体取向的优劣和互补',src:'2026 年 12 月老师小会举的例子（不是原卷，答案自拟）；课件 X射线3 第 39 页、TEM-2 第 67~73 页',les:['8-3','5-6','7-5'],
+ q:'要分析一种晶体材料的取向，试比较 TEM、SEM 和 XRD 的优势与劣势，并说明三者怎样互补。',
+ steps:[['先说取向是什么：某个晶向或晶面朝着哪个方向','点题，防止写成物相分析'],['每台仪器写三件事：靠什么看、好在哪、差在哪','九个格子填满就是大部分分数'],['XRD：峰的相对强度；统计性好；没有位置信息','宏观平均'],['SEM：形貌推测，加 EBSD 可得取向图；视野大；普通照片不给晶面指数','中间尺度'],['TEM：SAED 标定晶带轴，菊池线精确定取向；分辨率高；视野小、制样难','微区'],['写互补顺序：整体 → 分布 → 单个，再举一个例子','题目最后一问，漏写很可惜']],
+ ans:'取向是指晶粒的某个晶向或晶面朝着哪个方向。\n① **XRD**：看衍射峰的相对强度。某一族晶面的峰异常强（如 ZnO 薄膜的 (002)），说明有择优取向。**优势**：制样简单、不破坏样品，照射面积大，结果有统计性。**劣势**：是大量晶粒的平均，不知道取向在哪个位置；普通扫描只测到平行于表面的晶面。\n② **SEM**：普通二次电子像只能由外形判断晶粒朝向是否一致；配上 EBSD 可逐点测取向。**优势**：视野大，能把取向和位置对应起来，样品不用做薄。**劣势**：普通照片不能给出晶面指数；EBSD 要求表面平整，只反映表层。\n③ **TEM**：用选区电子衍射标定晶带轴，用菊池线精确定取向，用高分辨像直接看晶面。**优势**：空间分辨率最高，同一区域的形貌、取向、缺陷能一起看。**劣势**：视野小、代表性差，制样困难。\n④ **互补**：先用 XRD 判断整体有没有择优取向，再用 SEM 看晶粒的分布和朝向，最后用 TEM 确定单个晶粒或单根纳米线的准确方向。例如 ZnO 纳米棒阵列：XRD 的 (002) 很强，SEM 看到棒都竖直，TEM 标定出长轴为 [001]，三者合起来证明它沿 c 轴择优生长。',
+ pts:['XRD：由峰强比判断择优取向，统计性好，无位置信息','SEM：看形貌和分布，普通像不能直接给晶面指数（写出 EBSD 更好）','TEM：SAED 标定或菊池线，精度和分辨率高','TEM 的短板：视野小、制样难','互补顺序：宏观 → 介观 → 微区','举一个例子串起来'],
+ lose:['只写优点，不写劣势','写成分析物相或成分，跑题','说 SEM 二次电子像能直接测出晶面指数','没写"互补"，只列了三段'],
+ var:[['换成"分析未知相的晶体结构"，三者怎么分工？','XRD 先对卡片定整批的主要物相；SEM + EDS 看形貌和元素，帮忙缩小卡片范围；TEM 的 SAED 和高分辨像确认单个颗粒的结构。'],['换成"测晶粒大小"呢？','XRD 用谢乐公式算平均值，适合约 100 nm 以下；SEM 看颗粒外形，但一个颗粒可能含很多晶粒；TEM 暗场像或高分辨像能直接看单个晶粒，但数量少。'],['XRD 只出现 (002)，能说样品是单晶吗？','不能。也可能是很多晶粒，只是 c 轴都朝同一方向，面内方向是乱的。要用 TEM 或其他扫描方式确认。']]},
+
+{id:'e28',kind:'sa',nw:1,lv:'S',pt:'自拟，约 6 分',t:'比较 SEM 和 TEM 的异同点',src:'2026 年 12 月老师小会说的方向"仪器异同点对比"（不是原卷，答案自拟）；课件 TEM-1 第 18 页起',les:['8-3','6-1','2-2'],
+ q:'比较扫描电子显微镜（SEM）和透射电子显微镜（TEM）的相同点和不同点。',
+ steps:[['相同点先写三条：电子束、电磁透镜、高真空','都是电镜，基础一样'],['不同点按顺序：信号 → 样品 → 成像方式 → 得到的信息 → 分辨率','按因果写，不会漏'],['每条都写成"SEM……，TEM……"','对着写才是比较']],
+ ans:'**相同点**：都用电子枪发射的高能电子束作光源，用电磁透镜控制电子束，都在高真空下工作；电子波长短，分辨率远高于光学显微镜；都可以装能谱仪（EDS）分析元素。\n**不同点**：\n① 信号：SEM 收集样品表面出来的二次电子和背散射电子；TEM 收集穿过样品的透射电子和衍射电子。\n② 样品：SEM 可用块体，要求导电；TEM 样品必须很薄（约 100 nm 以下）。\n③ 成像方式：SEM 用细电子束逐点扫描，透镜的作用是把电子束缩小；TEM 用物镜、中间镜、投影镜把像逐级放大。\n④ 信息：SEM 给出表面形貌和成分反差，景深大、有立体感；TEM 给出内部形貌、晶格像，还能得到电子衍射花样。\n⑤ 分辨率和电压：TEM 的加速电压更高（约 80~300 kV），分辨率可达 0.1~0.2 nm；SEM 约 1~30 kV，分辨率约 1 nm 到几 nm。',
+ pts:['相同点至少两条','信号来源不同：表面出来的和穿过去的','样品要求不同：块体和薄样品','成像方式不同：扫描和放大成像','得到的信息不同：表面形貌和内部结构、衍射'],
+ lose:['只写不同，漏了相同','只写"TEM 分辨率高"，没说为什么、看什么','把二次电子写成 TEM 的信号'],
+ var:[['XRD 和 TEM 的电子衍射有什么异同？','同：弹性散射、布拉格方程、系统消光。异：波长 0.154 nm 和 0.0025 nm；XRD 是大范围平均、d 测得准，SAED 是微区、能和形貌对应。'],['SE 像和 BSE 像有什么异同？','同：都是 SEM 信号，都能成像。异：SE 能量低、来自很浅的表层，看形貌；BSE 能量高、来自较深处，亮度随原子序数增大，看成分。'],['STEM 算 SEM 还是 TEM？','在透射电镜里把电子束会聚成细点扫描，收的是穿过样品的电子。扫描方式像 SEM，信号像 TEM。']]},
+
+{id:'e29',kind:'ana',nw:1,lv:'S',pt:'自拟，约 6 分',t:'给一块薄膜，每个问题选什么方法',src:'2026 年 12 月老师小会说的方向"表征技术的选择"（不是原卷，答案自拟）',les:['8-1','8-3'],
+ q:'在硅片上长了一层未知的氧化物薄膜。想知道：(1) 薄膜是什么物相，有没有择优取向；(2) 表面形貌和膜厚；(3) 含哪些元素、分布是否均匀；(4) 薄膜和硅片界面处的原子排列。分别选什么方法？说明理由。',
+ steps:[['把问题翻译成信息类型：结构、形貌、成分、原子排列','选方法的第一步'],['再看尺度：整片、μm、nm','决定用 XRD、SEM 还是 TEM'],['每问写：方法 + 看什么 + 为什么合适','三件套']],
+ ans:'(1) 用 **XRD**。把全部峰的位置和 PDF 卡片对比，确定物相；再看各峰的相对强度，如果某一族晶面的峰明显偏强，说明有择优取向。XRD 照射面积大，代表整片薄膜。\n(2) 用 **SEM 的二次电子像**。二次电子来自表面很浅的地方，对形貌敏感；把样品掰断看**截面**，可以量出膜厚。\n(3) 用 **EDS**。由特征 X 射线的能量判断元素种类，做面扫看分布是否均匀。也可以先用 BSE 像找成分反差。\n(4) 用 **TEM 高分辨像或 HAADF 像**，样品要做成截面薄片。它的分辨率能达到原子尺度，还可以用选区电子衍射确定薄膜和硅片的取向关系。',
+ pts:['物相和取向：XRD，对卡片、比峰强','形貌和膜厚：SEM 的 SE 像，截面','元素：EDS，点扫和面扫','界面原子排列：高分辨 TEM 或 HAADF','每问都写了理由'],
+ lose:['用 EDS 定物相','用 XRD 量表面形貌','只写仪器名，不写用哪种信号或模式'],
+ var:[['膜只有 5 nm 厚，XRD 几乎没有峰，说明是非晶吗？','不一定。膜太薄，衍射信号弱，也会看不到峰。可以用 TEM 看截面，或做选区衍射。'],['想知道升温过程中什么时候发生相变？','用原位变温 XRD，看哪个温度出现新峰、旧峰消失。'],['膜里有几纳米的重元素颗粒，怎么找？','用 HAADF-STEM。亮度随原子序数增大，重元素颗粒很亮。']]},
 ];
 
 </script>
@@ -1865,6 +1995,28 @@ B('8-2',[
  ['m','下面哪些写法正确？',['晶向族写 ⟨100⟩','轫致辐射','Characteristic X-rays'],['韧致辐射','晶向写 (100)'],'这些是旧卷上真实扣分点。'],
  ['p','想要的效果和操作',[['景深变大','小光阑，大工作距离'],['更多表面细节','适当降低加速电压'],['激发 Ba 的 K 线','提高入射电子能量'],['切到衍射模式','减弱中间镜电流']],'方向最容易写反。'],
 ]);
+B('8-3',[
+ ['c','想知道一大片 ZnO 薄膜整体有没有择优取向，首选',['XRD，比较各峰的相对强度','TEM 高分辨像','SEM 二次电子像','EDS'],'XRD 照射面积大，结果有统计性。'],
+ ['c','想确定单根纳米线沿哪个晶向生长，首选',['TEM 形貌像加选区电子衍射标定','粉末 XRD','SEM 背散射电子像','EDS 面扫'],'要在同一根线上同时得到外形和衍射花样。'],
+ ['p','分析取向时，每种方法的主要短处',[['XRD','只有平均结果，不知道位置'],['普通 SEM 照片','不能直接给出晶面指数'],['TEM','视野小，代表性差']],'优劣题每台仪器都要写短处。'],
+ ['m','SEM 和 TEM 的相同点有哪些？',['都用电子束','都用电磁透镜','都要高真空','都可以装 EDS'],['都要求样品薄到能透过电子','都靠扫描成像'],'后两条各只属于其中一种。常规 TEM 不扫描，STEM 才扫描。'],
+ ['c','SEM 里电磁透镜的主要作用是',['把电子束缩小成细点','把像放大几十万倍','把二次电子聚成像','产生 X 射线'],'SEM 的放大倍数来自扫描范围和屏幕大小之比，不是透镜放大。'],
+ ['m','XRD 和选区电子衍射的相同点有哪些？',['都是弹性散射','都服从布拉格方程','都有系统消光'],['都能看到同一区域的形貌','波长差不多','测 d 的精度一样'],'波长差约 60 倍：0.154 nm 和 0.0025 nm。'],
+ ['j','XRD 只出现很强的 (002) 峰，就能断定样品是单晶。',false,'也可能是许多晶粒的 c 轴朝同一方向，面内方向还是乱的。'],
+ ['j','菊池线对晶体取向很敏感，比衍射斑点更适合精确定取向。',true,'课件 TEM-2 第 72 页的原话。'],
+ ['o','分析一种薄膜的取向，按"整体 → 分布 → 单个"排好顺序',['XRD 看峰的相对强度','SEM 看晶粒的形貌和朝向','TEM 选区衍射标定晶带轴'],'三者互补的标准写法。'],
+]);
+B('8-4',[
+ ['f','择优取向（英文）',['Preferred orientation','Texture'],'preferred orientation 或 texture 都对。',{en:1}],
+ ['f','晶面间距（英文）',['Interplanar spacing','d-spacing','Interplanar distance'],'inter（之间）+ planar（平面的）+ spacing（间距）。',{en:1}],
+ ['c','"The peaks shift to lower angles" 的意思是',['衍射峰向低角度移动','衍射峰变低','衍射峰变宽','低角度的峰消失'],'shift 是移动，angle 是角度。',{en:1}],
+ ['c','选出正确的句子',['Bremsstrahlung is caused by the deceleration of electrons.','Bremsstrahlung is caused by the acceleration of X-rays.','Bremsstrahlung is a characteristic line.','Bremsstrahlung only appears at one wavelength.'],'减速 deceleration。它是连续谱，不是特征谱。',{en:1}],
+ ['c','SEM "has a larger depth of field" 是说',['景深更大','视场更大','分辨率更高','工作距离更长'],'depth of field 是景深，field of view 才是视场。',{en:1}],
+ ['p','术语配对',[['Bright-field image','明场像'],['Zone axis','晶带轴'],['Interplanar angle','晶面夹角'],['Systematic extinction','系统消光']],'都是大题里会用到的词。',{en:1}],
+ ['p','缩写和全称',[['EDS','Energy-dispersive X-ray spectroscopy'],['SAED','Selected area electron diffraction'],['HAADF','High-angle annular dark field'],['XRD','X-ray diffraction']],'至少会写 SAED 和 XRD 的全称。',{en:1}],
+ ['c','A crystal has long-range order and periodicity. Which one has long-range order but no periodicity?',['Quasicrystal','Amorphous solid','Single crystal','Polycrystal'],'准晶：长程有序，没有周期。',{en:1}],
+ ['m','To build a crystal model, which data are required?',['Space group','Unit cell parameters','Fractional atomic coordinates','Atomic species'],['Accelerating voltage','Working distance'],'四项缺一不可。',{en:1}],
+]);
 }
 // 英文术语：[中文, 英文(可接受写法用 / 分开), 说明, 级别]
 window.TERMS = [
@@ -1873,6 +2025,13 @@ window.TERMS = [
 ['择优取向','Preferred orientation/Texture','也叫织构','S'],['景深','Depth of field/Depth of focus','DOF','S'],['工作距离','Working distance','WD','S'],['质厚衬度','Mass-thickness contrast/Mass thickness contrast','','S'],['衍射衬度','Diffraction contrast','','S'],['相位衬度','Phase contrast','','S'],['Z 衬度','Z-contrast/Z contrast/Atomic number contrast','HAADF-STEM','S'],['布拉格方程',"Bragg's law/Bragg law/Bragg equation",'2d sinθ = nλ','S'],['晶带轴','Zone axis','[uvw]','S'],['相机常数','Camera constant','Lλ','S'],['倒易点阵','Reciprocal lattice','','S'],['反射球（埃瓦尔德球）','Ewald sphere','半径 1/λ','S'],
 ['面间距','Interplanar spacing/d-spacing','d','A'],['晶格畸变','Lattice distortion','','A'],['对称性','Symmetry','','A'],['系统消光','Systematic extinction/Extinction','','A'],['结构因子','Structure factor','F','A'],['明场像','Bright field image/Bright-field image/Bright field','BF','A'],['暗场像','Dark field image/Dark-field image/Dark field','DF','A'],['物镜','Objective lens','','A'],['中间镜','Intermediate lens','切换模式','A'],['投影镜','Projector lens','','A'],['聚光镜','Condenser lens','','A'],['后焦面','Back focal plane','衍射花样在这','A'],['像平面','Image plane','形貌像在这','A'],['物镜光阑','Objective aperture','','A'],['选区电子衍射','Selected area electron diffraction/SAED','SAED','A'],['加速电压','Accelerating voltage/Acceleration voltage','','A'],['分辨率','Resolution','','A'],
 ['晶体','Crystal','','A'],['非晶','Amorphous','','A'],['准晶','Quasicrystal','','A'],['点阵','Lattice','','A'],['基元','Basis/Motif','','B'],['立方','Cubic','','A'],['四方','Tetragonal','','A'],['正交','Orthorhombic','','A'],['六方','Hexagonal','','A'],['形貌','Morphology','','A'],['成分','Composition','','A'],['衍射','Diffraction','','A'],['连续谱','Continuous spectrum','','A'],['吸收限','Absorption edge','','B'],['弹性散射','Elastic scattering','','B'],['非弹性散射','Inelastic scattering','','B'],['倒易杆','Reciprocal rod/Relrod','','A'],['高阶劳埃带','Higher-order Laue zone/High order Laue zone/HOLZ/Higher order Laue zone','HOLZ','A'],['晶粒尺寸','Crystallite size/Grain size','谢乐公式的 D','B'],['半高宽','Full width at half maximum/FWHM','FWHM','B'],['孪晶','Twin/Twins','','C'],['菊池线','Kikuchi lines/Kikuchi line','','C'],
+['扫描电子显微镜','Scanning electron microscope/Scanning electron microscopy/SEM','SEM','S'],['透射电子显微镜','Transmission electron microscope/Transmission electron microscopy/TEM','TEM','S'],['X 射线衍射','X-ray diffraction/XRD','XRD','S'],['能谱（能量色散 X 射线谱）','Energy-dispersive X-ray spectroscopy/Energy dispersive X-ray spectroscopy/Energy dispersive spectroscopy/EDS/EDX','EDS','S'],['晶体取向','Crystal orientation/Orientation','老师小会举的例子','S'],
+['衍射花样','Diffraction pattern','','S'],['单晶','Single crystal','','A'],['多晶','Polycrystal/Polycrystalline','','A'],['单胞','Unit cell','','A'],['晶面','Crystal plane/Crystallographic plane/Lattice plane','( )','A'],
+['晶向','Crystallographic direction/Crystal direction','[ ]','A'],['密勒指数','Miller indices/Miller index','(hkl)','A'],['面心立方','Face-centered cubic/Face centered cubic/FCC','fcc','A'],['体心立方','Body-centered cubic/Body centered cubic/BCC','bcc','A'],['单斜','Monoclinic','','B'],
+['三斜','Triclinic','','B'],['三方（菱方）','Trigonal/Rhombohedral','','B'],['长程有序','Long-range order/Long range order','晶体和准晶都有','A'],['短程有序','Short-range order/Short range order','非晶只有这个','A'],['电子枪','Electron gun','','A'],
+['电磁透镜','Electromagnetic lens/Magnetic lens','','A'],['像差','Aberration/Lens aberration','限制实际分辨率','A'],['放大倍数','Magnification','','A'],['真空','Vacuum','','B'],['样品制备','Sample preparation/Specimen preparation','','A'],
+['表面形貌','Surface morphology/Surface topography','SE 像看的东西','A'],['物相鉴定','Phase identification/Phase analysis','XRD 的主要用途','A'],['热膨胀','Thermal expansion','Zn 那题','A'],['峰位移动','Peak shift','','A'],['峰宽化','Peak broadening','晶粒小或有微观应变','A'],
+['峰劈裂','Peak splitting','磁场那题','A'],['高角环形暗场像','High-angle annular dark-field image/High-angle annular dark field/HAADF','HAADF','B'],['光电效应','Photoelectric effect','','B'],['互补的','Complementary','比较题收尾用','A'],
 ];
 
 </script>
@@ -2151,6 +2310,9 @@ window.MSE = {
 };
 // 考前速记：每题一句话
 window.FAST = [
+['e27','取向对比','XRD 看峰强，有统计无位置；SEM 看分布，普通像不给指数；TEM 标定晶带轴，准但视野小。整体 → 分布 → 单个'],
+['e28','SEM 与 TEM','同：电子束、电磁透镜、高真空。异：信号、样品厚薄、扫描/放大、表面/内部、分辨率'],
+['e29','选方法','先问要什么信息，再问多大尺度：物相 XRD，形貌 SEM，元素 EDS，原子 TEM'],
 ['e5','标定','Rd = Lλ 算 d → 查卡定族 → 定 g₁ → 夹角定 g₂ → 相加得 g₃ → 叉乘得轴 → 代回验算。真题：(200)、(-113)、(113)，[0-31]'],
 ['e4','纳米片','薄片平铺，(001) 平行样品台，只见 (00l)；2(d₀₀₁/n) sinθ = λ，d₀₀ₙ = d₀₀₁/n，n = 1~5 是同一组面的五级衍射'],
 ['e1','Ba Kα','37.4 keV 才能打掉 K 层，SEM 不够；Kα 32.2 keV 在 20 keV 图外。提高入射能量 + 扩大范围'],
@@ -2275,23 +2437,23 @@ const V=['home','course','exam','train','wrong','cards','learn','prog'];
 function show(v,keep){ V.concat('lesson').forEach(w=>$(w).hidden=w!==v); V.forEach(w=>$('n-'+w).setAttribute('aria-pressed',w===v||(v==='lesson'&&w==='course'))); $('stats').hidden=v!=='home'; if(!keep)scrollTo(0,0); }
 const go=h=>{ if(location.hash===h)route();else location.hash=h; };
 function badge(){ const n=wrongs().length; $('wn').textContent=n||''; }
-function head(){ const now=new Date();now.setHours(0,0,0,0);const d=Math.round((EXAM-now)/864e5); $('countdown').innerHTML=d>0?'距 1 月 7 日考试还有 <b>'+d+' 天</b>':d===0?'今天考试，加油！':'考试已结束'; const ok=C.filter(c=>lst(c)>=2).length; $('stats').innerHTML=[[ok+' / '+C.length,'学完的课'],[EX.filter(e=>P[e.id]&&P[e.id].r===2).length+' / '+EX.length,'会做的真题'],[dues().length,'今天要复习'],[wrongs().length,'错题']].map(([n,l])=>'<div class="stat"><b>'+n+'</b><span>'+l+'</span></div>').join(''); badge(); }
+function head(){ const now=new Date();now.setHours(0,0,0,0);const d=Math.round((EXAM-now)/864e5); $('countdown').innerHTML=d>0?'距 1 月 7 日考试还有 <b>'+d+' 天</b>':d===0?'今天考试，加油！':'考试已结束'; const ok=C.filter(c=>lst(c)>=2).length; $('stats').innerHTML=[[ok+' / '+C.length,'学完的课'],[EX.filter(e=>P[e.id]&&P[e.id].r===2).length+' / '+EX.length,'会做的大题'],[dues().length,'今天要复习'],[wrongs().length,'错题']].map(([n,l])=>'<div class="stat"><b>'+n+'</b><span>'+l+'</span></div>').join(''); badge(); }
 const row=c=>'<button class="prow" data-go="#c/'+c.id+'">'+lvb(c.lv)+'<span><b>'+c.id+' '+esc(c.t)+'</b><small>'+esc(c.q)+'</small></span>'+stb(lst(c))+'</button>';
 const nextL=()=>C.find(c=>lst(c)===2)||C.find(c=>lst(c)===1&&K[c.id])||C.find(c=>lst(c)<2&&c.lv!=='C')||C.find(c=>lst(c)<2);
 function home(){ head(); const n=nextL(),L=les(F.last),weak=C.filter(c=>'S'===c.lv&&lst(c)<3).slice(0,6),cls=EX.filter(e=>e.cls),done=cls.filter(e=>P[e.id]&&P[e.id].r===2).length;
-  $('home').innerHTML=(L&&lst(L)<3?'<div class="nextc"><p class="src">继续上次学习</p><h2>'+L.id+' '+esc(L.t)+'</h2><div class="acts"><button class="btn" data-go="#c/'+L.id+'">继续</button></div></div>':'')+(n&&n!==L?'<div class="nextc alt"><p class="src">'+(lst(n)===2?'该复习了':'推荐下一节')+'</p><h2>'+n.id+' '+esc(n.t)+'</h2><p>'+esc(n.now)+'</p><div class="acts"><button class="btn'+(L&&lst(L)<3?' ghost':'')+'" data-go="#c/'+n.id+'">开始，约 '+n.min+' 分钟</button></div></div>':!n?'<div class="nextc"><h2>33 节都学完了</h2><p>去做一次模拟考试吧。</p><div class="acts"><button class="btn" data-go="#t/mock">模拟考试</button></div></div>':'')
-  +'<div class="tiles">'+[['#e/cls','课堂重讲题','老师带着重讲的 13 道，会做 '+done+' 道'],['#e/all','历年真题','26 组，每组有步骤、得分点、变式'],['#fast','考前速记','每道真题一句话，加公式表'],['#t/calib','标定分步练习','10 分大题，错在哪步会告诉你'],['#t/term','英文术语','60 个，默写或选择'],['#t/mock','模拟考试','随机组卷，自己对得分点']].map(([h,t,s])=>'<button data-go="'+h+'"><b>'+t+'</b><small>'+s+'</small></button>').join('')+'</div>'
+  $('home').innerHTML=(L&&lst(L)<3?'<div class="nextc"><p class="src">继续上次学习</p><h2>'+L.id+' '+esc(L.t)+'</h2><div class="acts"><button class="btn" data-go="#c/'+L.id+'">继续</button></div></div>':'')+(n&&n!==L?'<div class="nextc alt"><p class="src">'+(lst(n)===2?'该复习了':'推荐下一节')+'</p><h2>'+n.id+' '+esc(n.t)+'</h2><p>'+esc(n.now)+'</p><div class="acts"><button class="btn'+(L&&lst(L)<3?' ghost':'')+'" data-go="#c/'+n.id+'">开始，约 '+n.min+' 分钟</button></div></div>':!n?'<div class="nextc"><h2>'+C.length+' 节都学完了</h2><p>去做一次模拟考试吧。</p><div class="acts"><button class="btn" data-go="#t/mock">模拟考试</button></div></div>':'')
+  +'<div class="tiles">'+[['#e/cls','课堂重讲题','老师带着重讲的 13 道，会做 '+done+' 道'],['#e/new','老师 12 月底新说的','仪器异同对比、晶体取向、选方法，'+EX.filter(e=>e.nw).length+' 组论述题'],['#e/all','历年真题','26 组，每组有步骤、得分点、变式'],['#c/8-4','英文题专练','老师说有十几分英文题：术语加 10 道短答'],['#fast','考前速记','每道真题一句话，加公式表'],['#t/calib','标定分步练习','10 分大题，错在哪步会告诉你'],['#t/term','英文术语',TERMS.length+' 个，默写或选择'],['#t/mock','模拟考试','随机组卷，自己对得分点']].map(([h,t,s])=>'<button data-go="'+h+'"><b>'+t+'</b><small>'+s+'</small></button>').join('')+'</div>'
   +(dues().length?'<div class="acts"><button class="btn ghost" data-go="#t/due">复习今天到期的 '+dues().length+' 题</button></div>':'')
   +(weak.length?'<h2 class="sec">还没掌握的重点课</h2><div class="list">'+weak.map(row).join('')+'</div>':'')+'<h2 class="sec">学习路线</h2><div class="list">'+ST.map((s,i)=>{const cs=C.filter(c=>c.st===i+1),d=cs.filter(c=>lst(c)>=3).length;return'<button class="prow" data-go="#s/'+(i+1)+'"><span class="no">'+s[0]+'</span><span><b>'+s[1]+'</b><small>'+s[2]+'</small></span><span class="st">'+d+' / '+cs.length+'</span></button>';}).join('')+'</div>'; show('home',1); }
-function course(st){ $('course').innerHTML='<p class="note">共 33 节，按依赖关系排好了。S 是最优先，时间紧就先学 S；C 可以跳过。优先级不代表考试概率。</p>'+ST.map((s,i)=>'<h2 class="sec" id="st'+(i+1)+'">第'+s[0]+'阶段　'+s[1]+'</h2><p class="note">'+s[2]+'</p><div class="list">'+C.filter(c=>c.st===i+1).map(row).join('')+'</div>').join(''); show('course'); if(st)requestAnimationFrame(()=>$('st'+st).scrollIntoView()); }
+function course(st){ $('course').innerHTML='<p class="note">共 '+C.length+' 节，按依赖关系排好了。S 是最优先，时间紧就先学 S；C 可以跳过。优先级不代表考试概率。</p>'+ST.map((s,i)=>'<h2 class="sec" id="st'+(i+1)+'">第'+s[0]+'阶段　'+s[1]+'</h2><p class="note">'+s[2]+'</p><div class="list">'+C.filter(c=>c.st===i+1).map(row).join('')+'</div>').join(''); show('course'); if(st)requestAnimationFrame(()=>$('st'+st).scrollIntoView()); }
 function lesson(id){ const c=les(id); if(!c)return course(); const i=C.indexOf(c),pv=C[i-1],nx=C[i+1],qs=AQ.filter(q=>q.les===id),old=(OLD[id]||[]).length; F.last=id;save(PKEY,F); if(!K[id]){K[id]={v:1,d:today()};save(KKEY,K);} const cans=c.can.map(ex);
   $('lesson').innerHTML='<p class="crumb"><a href="#s/'+c.st+'">第'+ST[c.st-1][0]+'阶段 '+ST[c.st-1][1]+'</a></p><div class="pt-top">'+lvb(c.lv)+'<h2>'+c.id+' '+esc(c.t)+'</h2></div><p class="en">'+esc(c.en)+'</p><dl class="lead"><dt>解决什么问题</dt><dd>'+esc(c.q)+'</dd><dt>为什么现在学</dt><dd>'+esc(c.now)+'</dd><dt>和上一节的关系</dt><dd>'+esc(c.prev)+'</dd><dt>学完能做</dt><dd>'+(cans.length?cans.map(e=>'<a href="#x/'+e.id+'">'+esc(e.t)+'</a>（'+esc(e.pt)+'）').join('、'):'旧卷照片里没有直接对应的题，是理解其他题的基础')+'</dd></dl><div class="acts"><button class="btn ghost" data-j>已经会了，直接做小测</button></div><article class="tx">'+body(c.body)+'</article>'
   +(qs.length?'<section class="sect" id="pq"><h3>小测（'+qs.length+' 题）</h3><div id="pqb"></div></section>':'')+(old?'<p><a href="#k/'+id+'">这一节还有 '+old+' 张背诵卡</a></p>':'')
   +(c.pp.length?'<p class="src">对应课件：'+c.pp.map(([n,p])=>esc(n)+' 第 '+p.join('、')+' 页').join('；')+'</p>':'')+'<div class="nextc"><p class="src">下一节</p><p>'+inl(c.next)+'</p><div class="acts">'+(pv?'<button class="btn ghost" data-go="#c/'+pv.id+'">← '+pv.id+'</button>':'')+'<button class="btn ghost" data-fin>标记学完</button>'+(nx?'<button class="btn" data-go="#c/'+nx.id+'">'+nx.id+' '+esc(nx.t)+' →</button>':'<button class="btn" data-go="#t/mock">模拟考试</button>')+'</div><p class="note" id="finm" role="status">当前状态：'+SN[lst(c)]+'</p></div>';
   show('lesson'); mount($('lesson')); if(qs.length)run($('pqb'),qs,{still:1,end:(sc,b)=>{finish(c,sc);$('finm').textContent='当前状态：'+SN[lst(c)];b.querySelector('.sum').insertAdjacentHTML('beforeend','<p>'+(sc>=.8?'达到 80%，这一节记为学完，过几天会提醒你复习。':'还没到 80%。看一下错题对应的段落，再做一次。')+'</p>');}});
   $('lesson').querySelector('[data-j]').onclick=()=>$('pq')&&$('pq').scrollIntoView(); $('lesson').querySelector('[data-fin]').onclick=()=>{finish(c);$('finm').textContent='当前状态：'+SN[lst(c)];}; }
-const EF=[['cls','课堂重讲 13 道',e=>e.cls],['all','全部 26 组',e=>1],['ana','分析题',e=>e.kind==='ana'],['sa','简答题',e=>e.kind==='sa'],['pic','看图题',e=>e.img||['zno','namoo','sadp','sebse','abc'].includes(e.fig)],['draw','画图题',e=>e.draw],['no','还不会的',e=>!P[e.id]||P[e.id].r<2]];
-function exam(f,open){ const x=EF.find(q=>q[0]===f)||EF[0]; F.ef=x[0];save(PKEY,F); const es=EX.filter(x[2]); $('exam').innerHTML='<p class="note">题目来自往年试卷和课堂讲题照片，手写答案已经重新核对，错的没有照抄。同一道题重复拍照只算一次。</p><div class="filters">'+EF.map(q=>'<button class="chip" data-go="#e/'+q[0]+'" aria-pressed="'+(q===x)+'">'+q[1]+'</button>').join('')+'</div>'+(es.map(e=>exCard(e)).join('')||'<p class="note">这里没有题了。</p>'); show('exam'); if(open){const d=$('ex-'+open);if(d){d.open=true;requestAnimationFrame(()=>d.scrollIntoView());}} }
+const EF=[['cls','课堂重讲 13 道',e=>e.cls],['new','老师小会 3 组',e=>e.nw],['all','真题 26 组',e=>!e.nw],['ana','分析题',e=>e.kind==='ana'],['sa','简答题',e=>e.kind==='sa'],['pic','看图题',e=>e.img||['zno','namoo','sadp','sebse','abc'].includes(e.fig)],['draw','画图题',e=>e.draw],['no','还不会的',e=>!P[e.id]||P[e.id].r<2]];
+function exam(f,open){ const x=EF.find(q=>q[0]===f)||EF[0]; F.ef=x[0];save(PKEY,F); const es=EX.filter(x[2]); $('exam').innerHTML='<p class="note">题目来自往年试卷和课堂讲题照片，手写答案已经重新核对，错的没有照抄。同一道题重复拍照只算一次。"老师小会"3 组是按老师 12 月底说的方向自己拟的题，不是原卷。</p><div class="filters">'+EF.map(q=>'<button class="chip" data-go="#e/'+q[0]+'" aria-pressed="'+(q===x)+'">'+q[1]+'</button>').join('')+'</div>'+(es.map(e=>exCard(e)).join('')||'<p class="note">这里没有题了。</p>'); show('exam'); if(open){const d=$('ex-'+open);if(d){d.open=true;requestAnimationFrame(()=>d.scrollIntoView());}} }
 const TR=[['mix','混合练习'],['calc','计算'],['pic','看图'],['op','排序和配对'],['term','英文术语'],['calib','标定'],['lab','互动图'],['mock','模拟考试'],['due','今天复习']];
 let MT=null;
 function train(t){ clearInterval(MT); t=TR.some(x=>x[0]===t)?t:'mix'; $('train').innerHTML='<div class="filters">'+TR.map(([k,n])=>'<button class="chip" data-go="#t/'+k+'" aria-pressed="'+(k===t)+'">'+n+'</button>').join('')+'</div><div id="tb"></div>'; show('train'); const b=$('tb'), less=q=>shuf(q).sort((a,c)=>(P[a.id]?P[a.id].r===2?2:0:1)-(P[c.id]?P[c.id].r===2?2:0:1)), pick=(q,n)=>less(q).slice(0,n);
