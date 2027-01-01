@@ -20,6 +20,15 @@ h1{font-size:clamp(26px,5vw,38px);line-height:1.08;margin:0 0 6px;font-weight:80
 .stat{background:var(--bg);border-radius:10px;padding:8px 10px}
 .stat b{display:block;font-size:22px;line-height:1.2}
 .stat span{font-size:13px;color:var(--mute)}
+.must{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.mu{font:inherit;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 12px;cursor:pointer}
+.mu.on{border:2px solid var(--claret)}
+.mu small,.mu b,.mu span{display:block}
+.mu small{font-size:12px;color:var(--mute)}
+.mu b{font-size:17px}
+.mu span{font-size:14px;color:var(--mute)}
+.mu i{display:block;height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.mu u{display:block;height:100%;background:var(--teal)}
 nav{display:flex;gap:6px;margin:14px 0 4px}
 nav button,.chip{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
 nav button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -186,6 +195,7 @@ ol.fast{padding-left:1.3em}ol.fast li{margin:7px 0}
   <section id="wrong" hidden></section>
 
   <section id="study" hidden>
+    <div class="filters" id="f-mu"></div>
     <div class="filters" id="f-mode"></div>
     <details class="fbox" id="fbox"><summary id="fsum">筛选</summary>
     <div class="filters" id="f-scope"></div>
@@ -2227,6 +2237,23 @@ for (const q of window.QB) if (!q.p && window.PMAP[q.id]) q.p = window.PMAP[q.id
 
 </script>
 <script>
+// 考前必刷清单：按老师划重点录音的 S / A 级知识点和期中考过的题挑的，不是老师指定的题目。
+// sm 选择填空（自动判分）；mc 名词解释；qa 大题（sa- 开头的在 drill.js）。可随意增删，按这里的先后出题。
+window.MUST = {
+sm:(
+'q11-1 q11-2 q11-3 q12-3 q13-1 q13-4 q13-5 q14-1 q14-2 q14-4 q15-1 q15-3 q15-4 q16-1 q16-2 q16-3 q17-1 q17-2 q17-5 q17-6 q18-1 q18-2 q18-4 q19-1 q19-2 '+
+'q21-3 q22-1 q22-2 q22-4 q23-1 q23-2 q24-1 q24-4 q25-1 q26-1 q26-2 q26-3 q26-7 '+
+'q31-2 q31-3 q32-1 q32-2 q32-5 q33-1 q33-2 q34-2 q34-3 q34-5 '+
+'q41-1 q42-2 q42-3 q44-2 q44-5 q44-6 q45-1 q45-3 q45-4 q46-1 q46-2 q46-3 q47-1 q49-1 '+
+'q51-1 q51-2 q51-3 q52-1 q52-2 q53-1 q53-2 q53-4 q53-5 q54-2 q56-1 q56-4 q57-1 q57-3 q57-4 q58-1 q59-2 q59-5').split(' '),
+mc:'1-z-e 1-n-zt 1-n-bsg 1-n-ljdl 1-n-jq 1-n-cj 2-n-ruan 2-n-kt 2-n-nsr 4-n-dyl 4-n-ki 4-z-kic 4-n-g 5-n-fw 5-n-zl'.split(' '),
+qa:('sa-3-1 sa-3-2 sa-3-3 sa-3-4 sa-fat '+
+'sa-curve sa-yield sa-ysf sa-neck sa-cup sa-void sa-cleav sa-grif sa-notch sa-hard 2-q8 '+
+'sa-ks 4-q6 sa-ffrac sa-beach sa-sn sa-lcf sa-th sa-init sa-laird').split(' ')
+};
+
+</script>
+<script>
 // 交互演示。DEMO.名字(容器)。曲线形状为示意时，图下都写明；用到的真实数据注明课件页码。
 {
 const P = (pts) => pts.map((p,i) => (i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
@@ -2448,8 +2475,14 @@ let K = load(KKEY, {});         // 知识点：id -> {lv:1|3|4, due, d:最近日
 let F = Object.assign({mode:'plan', ch:'all', ty:'all', L:'all', lv:'all', pt:'all', scope:'exam', mid:false, star:false, lch:1, fast:'240', cus:180, tab:'sa'}, load(PKEY, {}));
 const LS = window.LESSONS || [];
 const pt = id => PTS.find(p => p.id === id), lvOf = q => { const p = q.p && pt(q.p); return p ? p.lv : ''; };
+// ── 考前必刷 ──（清单在 must.js；简答题包装成背诵卡，掌握记录和“专项 → 简答背诵”共用）
+const MU = window.MUST || {sm:[],mc:[],qa:[]}, MN = {sm:'选择填空',mc:'名词解释',qa:'大题'}, MG = {sm:20,mc:15,qa:8};
+const CARD = SA.map(s => ({id:s.id, p:s.p, ch:pt(s.p).ch, ty:'问答', s:3, q:s.q, h:[s.core, '答案里要写到：'+s.kw.map(k => k.split('/')[0]).join('、')], a:s.a+'\n\n**常见失分**：'+s.lose}));
+const MQ = Object.fromEntries(Object.keys(MN).map(k => [k, MU[k].map(id => QB.find(q => q.id===id) || CARD.find(q => q.id===id)).filter(Boolean)]));
+const MA = Object.values(MQ).flat(), mok = k => MQ[k].filter(q => P[q.id] && P[q.id].r===2).length;
+if (F.v !== 2) { Object.assign(F, {v:2, mu:'sm', mode:'plan', scope:'must', ch:'all', L:'all', ty:'all', lv:'all', pt:'all', mid:false, star:false}); save(PKEY, F); }
 const inScope = q => F.scope==='exam' ? (q.p && lvOf(q)!=='C') : F.scope==='red' ? !!q.r : true;
-const SC = () => QB.filter(inScope);
+const SC = () => F.scope==='must' ? MA : QB.filter(inScope);
 
 const pad = n => String(n).padStart(2,'0');
 const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
@@ -2618,15 +2651,15 @@ const todo = () => PTS.filter(p => p.lv!=='C' && pst(p) < 3).sort((a,b) => prio(
 const nextPoint = ex => todo().find(p => p.id !== ex && pst(p) !== 2) || todo().find(p => p.id !== ex);
 const prow = (p, extra) => '<button class="prow" data-pt="'+p.id+'"'+(extra&&extra.dep?' data-dep="'+extra.dep+'"':'')+'>'+lvb(p.lv)+'<span><b>'+esc(p.t)+'</b><small>'+(extra?extra.t:esc(p.tm.replace('27:05 总结','27:05'))+(p.bk?' · 教材 '+esc(p.bk):'')+(p.min?' · '+p.min+' 分钟':''))+'</small></span>'+stb(pst(p))+'</button>';
 function home(){
-  const nx = nextPoint(), weak = PTS.filter(p => p.lv!=='C' && isWeak(p)).sort((a,b) => prio(b)-prio(a)).slice(0,5), cs = PTS.filter(p => p.lv==='C'), rev = PTS.filter(p => p.lv!=='C' && pst(p)===2);
+  const weak = PTS.filter(p => p.lv!=='C' && isWeak(p)).sort((a,b) => prio(b)-prio(a)).slice(0,5), cs = PTS.filter(p => p.lv==='C'), rev = PTS.filter(p => p.lv!=='C' && pst(p)===2);
   let h = '';
-  if (nx) h += '<div class="nextc"><p class="src">建议下一步</p><h2>'+lvb(nx.lv)+' '+esc(nx.t)+'</h2><p>'+fmt(nx.core)+'</p><p class="src">'+(isWeak(nx)?'这里错题较多，优先补。':pst(nx)===1?'已经开始学，还没有通过测试。':'老师强调程度最高、你还没学的一个。')+(nx.min?' 约 '+nx.min+' 分钟。':'')+'</p><div class="acts"><button class="btn" data-pt="'+nx.id+'">开始</button><button class="btn ghost" data-go="fast">按剩余时间排计划</button></div></div>';
-  else h += '<div class="nextc"><h2>划重点范围全部掌握了</h2><p>考前用“速成 → 30 分钟速记”过一遍，再清一遍错题本。</p></div>';
+  const left = Object.keys(MN).filter(k => mok(k) < MQ[k].length);
+  h += '<div class="nextc"><p class="src">时间不多，只做这份就行</p><h2>考前必刷</h2><div class="must">'+Object.keys(MN).map((k,i) => '<button type="button" class="mu'+(k===left[0]?' on':'')+'" data-mu="'+k+'"><small>第 '+(i+1)+' 步</small><b>'+MN[k]+'</b><span>'+mok(k)+' / '+MQ[k].length+'</span><i><u style="width:'+mok(k)/MQ[k].length*100+'%"></u></i></button>').join('')+'</div><p class="src">'+(left.length ? '选择填空自动判分，错的隔几题再出；大题先看提示里的关键词，能说出来就算会。' : '全部会了。考前用“速成 → 考前 30 分钟”过一遍。')+'按老师划的重点和期中题挑的，不是老师指定的题。</p></div>';
   if (rev.length) h += '<h2 class="sec">今天该复习</h2><div class="card" style="padding:0;overflow:hidden">'+rev.map(p => prow(p)).join('')+'</div>';
   if (weak.length) h += '<h2 class="sec">薄弱知识点</h2><div class="card" style="padding:0;overflow:hidden">'+weak.map(p => prow(p,{t:'还有 '+badOf(p.id)+' 道错题或模糊题'})).join('')+'</div>';
-  h += '<h2 class="sec">五章考试范围</h2><p class="note">来自老师最后一节课的录音。'+lvb('S')+' 核心掌握　'+lvb('A')+' 重点理解　'+lvb('B')+' 一般了解　'+lvb('C')+' 可以跳过</p>';
+  h += '<h2 class="sec">哪里不会，点进去看讲解</h2><p class="note">不用全看，按老师最后一节课的录音分级。'+lvb('S')+' 核心掌握　'+lvb('A')+' 重点理解　'+lvb('B')+' 一般了解　'+lvb('C')+' 可以跳过</p>';
   for (const c of [1,2,3,4,5]) { const ps = PTS.filter(p => p.ch===c && p.lv!=='C'), S = ps.filter(p => p.lv==='S'), ok = ps.filter(p => pst(p)>=3).length, sk = S.filter(p => pst(p)>=3).length;
-    h += '<details class="ch"'+(nx&&nx.ch===c?' open':'')+'><summary><span>第'+'一二三四五'[c-1]+'章 '+CHT[c]+'</span><span>'+ok+' / '+ps.length+'</span><small>'+CHR[c]+' · S 级 '+sk+' / '+S.length+' 已掌握 · '+(ps.length-ok)+' 个未完成</small></summary>'+PTS.filter(p => p.ch===c && p.lv!=='C').map(p => prow(p)).join('')+'</details>'; }
+    h += '<details class="ch"><summary><span>第'+'一二三四五'[c-1]+'章 '+CHT[c]+'</span><span>'+ok+' / '+ps.length+'</span><small>'+CHR[c]+' · S 级 '+sk+' / '+S.length+' 已掌握 · '+(ps.length-ok)+' 个未完成</small></summary>'+PTS.filter(p => p.ch===c && p.lv!=='C').map(p => prow(p)).join('')+'</details>'; }
   h += '<h2 class="sec">老师说可以少花时间的</h2><details class="ch"><summary><span>降低要求的内容</span><span>'+cs.length+' 个可跳过</span><small>不计入必学进度</small></summary>'+cs.map(p => prow(p,{t:esc(p.req)})).join('')
     + '<div class="tx" style="padding:4px 14px 12px"><ul><li>理论断裂强度、Griffith 公式：理解思路，不要求独立推导</li><li>剪切试验：了解即可</li><li>韧脆转变温度的各种定义：了解即可，掌握核心概念</li><li>裂纹尖端应力场公式：不用全背，理解物理意义</li><li>J 积分、裂纹张开位移：只要概念和研究目的</li></ul></div></details>'
     + '<h2 class="sec">用之前要知道</h2><div class="tx"><ul><li><b>教材页码不是课件页码。</b>录音说的页码、式号、图号和课件里引用的对不上（例如式4-4，录音说 P93，课件写教材 P75），应该是教材版本不同。网站按内容对应，两种位置分开标。</li><li><b>第六章、第八章和绪论</b>在录音里没有提到。这不等于一定不考，讲义和题目都还在，在“讲义”和“刷题 → 范围：全部”里能找到，建议向同学或老师确认。</li><li>录音没有公布题型和分值。网站上的题都是训练题，不是考试原题。</li></ul></div>';
@@ -2724,7 +2757,7 @@ function ansHtml(q){
 
 // ── 刷题：题目池与队列 ──
 function pool(){
-  return QB.filter(q => inScope(q) && (F.ch==='all' || q.ch==+F.ch) && (F.L==='all' || q.L==+F.L) && (F.ty==='all' || (F.ty==='card' ? !q.auto : q.ty===F.ty)) && (F.lv==='all' || lvOf(q)===F.lv) && (F.pt==='all' || q.p===F.pt) && (!F.mid || q.m) && (!F.star || q.s===3));
+  return (F.scope==='must' ? MQ[F.mu] : SC()).filter(q => (F.ch==='all' || q.ch==+F.ch) && (F.L==='all' || q.L==+F.L) && (F.ty==='all' || (F.ty==='card' ? !q.auto : q.ty===F.ty)) && (F.lv==='all' || lvOf(q)===F.lv) && (F.pt==='all' || q.p===F.pt) && (!F.mid || q.m) && (!F.star || q.s===3));
 }
 let queue = [], cur = null, revealed = false, hintN = 0, sessionDone = 0, redo = [];
 function build(){
@@ -2734,7 +2767,8 @@ function build(){
   else {
     const due = p.filter(q => P[q.id] && P[q.id].due <= t).sort((a,b) => P[a.id].r - P[b.id].r || (P[a.id].due < P[b.id].due ? -1 : 1));
     const fresh = p.filter(q => !P[q.id]).sort((a,b) => (W[lvOf(b)]||0) - (W[lvOf(a)]||0));
-    queue = due.concat(fresh);
+    queue = due.concat(F.scope==='must' ? p.filter(q => !P[q.id]) : fresh);
+    if (F.scope==='must') queue = queue.slice(0, MG[F.mu]);   // 分组刷，一组一组来
   }
   redo = []; sessionDone = 0; next();
 }
@@ -2753,9 +2787,11 @@ function chipRow(el, label, opts, key){
   el.innerHTML = '<span class="lab">'+label+'</span>' + opts.map(([v,t]) => '<button class="chip" data-k="'+key+'" data-v="'+v+'" aria-pressed="'+(String(F[key])===String(v))+'">'+esc(t)+'</button>').join('');
 }
 const cn = c => c===0 ? '绪论' : '第'+'〇一二三四五六七八'[c]+'章';
-const SCN = {exam:'老师划重点',red:'老师标红的课后题',all:'全部（含录音没提到的）'};
+const SCN = {must:'考前必刷',exam:'老师划重点',red:'老师标红的课后题',all:'全部（含录音没提到的）'};
 function filters(){
   chipRow($('f-mode'),'模式',[['plan','按计划刷'],['wrong','只刷错题'],['rand','随机抽 10 题']],'mode');
+  $('f-mu').hidden = F.scope!=='must';
+  if (F.scope==='must') chipRow($('f-mu'),'练什么',Object.entries(MN).map(([k,t]) => [k, t+' '+MQ[k].length]),'mu');
   chipRow($('f-scope'),'范围',Object.entries(SCN),'scope');
   chipRow($('f-ch'),'章节',[['all','全部']].concat(CHS.map(c => [c, cn(c)])),'ch');
   chipRow($('f-lv'),'优先级',[['all','全部'],['S','S'],['A','A'],['B','B'],['C','C']],'lv');
@@ -2773,9 +2809,10 @@ function tags(q){
 function render(){
   const box = $('cardbox');
   if (!cur) {
-    const msg = F.mode==='wrong' ? '这个范围里没有错题了。' : F.mode==='rand' ? '这 10 题做完了。' : '这个范围里今天要做的题都做完了。';
-    box.innerHTML = '<div class="card done"><h2>'+msg+'</h2><p class="note">本轮做了 '+sessionDone+' 题。可以换个章节或模式，或者点下面再来一轮。</p><div class="acts" style="justify-content:center"><button class="btn" id="again">再来一轮</button></div></div>';
-    $('again').onclick = build; return;
+    const mu = F.scope==='must' && F.mode==='plan', rest = mu ? pool().filter(q => !P[q.id] || P[q.id].due <= today()).length : 0;
+    const msg = mu ? (rest ? '这一组做完了，'+MN[F.mu]+'还剩 '+rest+' 道。' : '必刷的'+MN[F.mu]+'今天做完了。') : F.mode==='wrong' ? '这个范围里没有错题了。' : F.mode==='rand' ? '这 10 题做完了。' : '这个范围里今天要做的题都做完了。';
+    box.innerHTML = '<div class="card done"><h2>'+msg+'</h2><p class="note">本轮做了 '+sessionDone+' 题。'+(mu ? (rest ? '歇一下再做下一组。' : '换另一种继续，或者去“错题”再清一遍。') : '可以换个章节或模式，或者点下面再来一轮。')+'</p><div class="acts" style="justify-content:center">'+(mu && !rest ? '<button class="btn" data-go="home">回到首页</button>' : '<button class="btn" id="again">'+(mu ? '下一组' : '再来一轮')+'</button>')+'</div></div>';
+    if ($('again')) $('again').onclick = build; return;
   }
   const left = queue.length + redo.length, done = sessionDone, tot = done + left + 1, foot = '<div class="prog" aria-label="本轮进度"><i style="width:'+Math.round(done/tot*100)+'%"></i></div><p class="note" style="margin:6px 0 0">本轮第 '+(done+1)+' 题，还剩 '+left+' 题</p></div>';
   const kp = cur.p ? '<button class="btn ghost" data-pt="'+cur.p+'" data-bk="study">看知识点</button>' : '';
@@ -2807,12 +2844,12 @@ function render(){
   box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => rate(+b.dataset.r));
 }
 function stats(){
-  const t = today(), QS = SC(), Sx = PTS.filter(p => p.lv==='S'), sok = Sx.filter(p => pst(p)>=3).length;
+  const t = today(), QS = SC();
   const due = QS.filter(q => P[q.id] && P[q.id].due <= t).length, w = wrongQ().length;
-  $('stats').innerHTML = [[sok+' / '+Sx.length,'S 级已掌握'],[PTS.filter(p => p.lv!=='C'&&pst(p)<3).length,'知识点未完成'],[due,'今日待复习题'],[w,'错题本']].map(([n,l]) => '<div class="stat"><b>'+n+'</b><span>'+l+'</span></div>').join('');
+  $('stats').innerHTML = [[mok('sm')+' / '+MQ.sm.length,'必刷小题'],[mok('mc')+mok('qa')+' / '+(MQ.mc.length+MQ.qa.length),'必背'],[due,'今天要复习'],[w,'错题本']].map(([n,l]) => '<div class="stat"><b>'+n+'</b><span>'+l+'</span></div>').join('');
   $('wn').textContent = w || '';
   const now = new Date(); now.setHours(0,0,0,0); const d = Math.round((EXAM - now)/86400000);
-  $('countdown').innerHTML = d > 0 ? '距 1 月 5 日上午考试还有 <b>'+d+' 天</b>（X1326，以学校通知为准）' : d === 0 ? '今天考试，加油！' : '考试已结束。';
+  $('countdown').innerHTML = d > 0 ? '距 1 月 5 日上午考试还有 <b>'+d+' 天</b>（X1326，以学校通知为准）。只做<b>考前必刷</b>就行。' : d === 0 ? '今天考试，加油！' : '考试已结束。';
   $('chs').innerHTML = CHS.map(c => {
     const qs = QS.filter(q => q.ch===c), n = qs.length; if (!n) return '';
     const k = [2,1,0].map(r => qs.filter(q => P[q.id] && P[q.id].r===r).length), wd = x => (x/n*100).toFixed(1)+'%';
@@ -2871,10 +2908,11 @@ addEventListener('hashchange', route);
 views.forEach(v => $('n-'+v).onclick = () => { if (v==='study' && !cur) build(); nav(v); });
 
 document.addEventListener('click', e => {
-  const x = e.target.closest('[data-pt],[data-go],[data-zoom],[data-fast],[data-tab],[data-sch],[data-sst],[data-fcalc],[data-fimg],[data-redo],.chip[data-k],.chip[data-t]'); if (!x) return;
+  const x = e.target.closest('[data-pt],[data-go],[data-mu],[data-zoom],[data-fast],[data-tab],[data-sch],[data-sst],[data-fcalc],[data-fimg],[data-redo],.chip[data-k],.chip[data-t]'); if (!x) return;
   const d = x.dataset;
   if (d.pt) { const c = location.hash.slice(1); if (d.bk) F.back = d.bk; else if (c && views.includes(c)) F.back = c; else if (!c) F.back = 'home'; save(PKEY,F); const t = 'p/'+d.pt+(d.dep?'/'+d.dep:''); if (c===t) route(); else location.hash = t; }
   else if (d.go) nav(d.go);
+  else if (d.mu) { Object.assign(F,{mu:d.mu,mode:'plan',scope:'must',ch:'all',L:'all',ty:'all',lv:'all',pt:'all',mid:false,star:false}); save(PKEY,F); filters(); build(); stats(); nav('study'); }
   else if (d.zoom) { const z = $('zoom'); z.innerHTML = '<img src="'+IMG[d.zoom][2]+'" alt="'+esc(IMG[d.zoom][0])+'"><p style="margin:8px 4px">'+esc(IMG[d.zoom][0])+' <span class="src">课件'+esc(IMG[d.zoom][1])+'</span></p><button class="btn ghost" autofocus>关闭</button>'; z.onclick = () => z.close(); z.showModal(); }
   else if (d.fast) { F.fast = d.fast; save(PKEY,F); fast(); }
   else if (d.tab) { F.tab = d.tab; save(PKEY,F); train(); }
